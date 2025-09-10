@@ -1,0 +1,15 @@
+<div class="login-container">
+  <div class="login-box">
+    <img src="assets/logo.png" class="logo" alt="logo" />
+
+    <h2>ENTER YOUR EMAIL TO CONTINUE</h2>
+
+    <input type="email" [(ngModel)]="email" placeholder="Email" />
+    <input type="password" [(ngModel)]="password" placeholder="Password" />
+
+    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+    <button (click)="onLogin()">Login</button>
+    <p>Don’t have an account? <a href="#">Create Account</a></p>
+  </div>
+</div>
