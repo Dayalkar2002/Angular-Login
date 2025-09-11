@@ -41,5 +41,12 @@
       Don’t have an account?
       <a href="#" class="fw-semibold text-primary text-decoration-none">Create Account</a>
     </p>
+    <div *ngIf="loginSuccess" class="alert alert-success popup-msg">
+        Login Successful! Redirecting to dashboard...
+    </div>
+    <div class="loader-overlay" *ngIf="isLoading">
+      <div class="spinner"></div>
+    </div>
   </div>
+  
 </div>
