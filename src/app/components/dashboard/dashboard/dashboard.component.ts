@@ -13,9 +13,9 @@ import { AuthService } from '../../services/auth.service';
 })
 export class DashboardComponent implements OnInit {
   user: any = {
-    firstName: 'John',
-    lastName: 'Doe',
-    email: 'john.doe@example.com',
+    firstName: 'Manish',
+    lastName: 'Dayalkar',
+    email: 'dayalkarmanish@example.com',
     phonePrefix: '91',
     phone: '9876543210'
   };
@@ -35,7 +35,10 @@ export class DashboardComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-
+    const data = localStorage.getItem("user");
+    if (data) {
+      this.user = JSON.parse(data);  
+    }
     this.userForm = this.fb.group({
       firstName: [this.user.firstName, Validators.required],
       lastName: [this.user.lastName, Validators.required],

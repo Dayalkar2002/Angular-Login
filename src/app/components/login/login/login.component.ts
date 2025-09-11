@@ -53,18 +53,24 @@ export class LoginComponent implements OnInit {
     };
     this.isLoading = true; // show loader
     this.authService.login(payload).subscribe({
-      next: (res) => {
-        this.authService.saveUser(res.data); // save response in local storage
-         this.isLoading = false; 
+      next: (res: any) => {
+      this.isLoading = false;
+
+      if (res.status === 0) {
+        this.errorMessage = 'Wrong credentials. Please try again.';
+      } else {
+        this.errorMessage='';
+        this.authService.saveUser(res.data); 
         this.loginSuccess = true;
         setTimeout(() => {
-        this.router.navigate(['/dashboard']);
-      }, 2000);
-      },  
-      error: (err) => {
-         this.isLoading = false;    
-        this.errorMessage = err.error?.message || 'Login failed. Try again.';
+          this.router.navigate(['/dashboard']);
+        }, 2000);
       }
-    });
+    },
+    error: (err) => {
+      this.isLoading = false;
+      this.errorMessage = err.error?.message || 'Login failed. Try again.';
+    }
+  });
   }
 }
