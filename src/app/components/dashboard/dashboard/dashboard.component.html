@@ -1,1 +1,205 @@
-<p>dashboard works!</p>
+<div class="container mt-4">
+  <!-- Header -->
+  <div class="header card mb-4">
+    <div class="card-body">
+      <h2 class="account-title">MY ACCOUNT</h2>
+      <p class="mb-3">Manage Your Fun: View Tickets, Book Zones, and Track Your Adventure!</p>
+      
+      <div class="user-info d-flex align-items-center p-3 rounded">
+        <div class="user-avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3">
+          {{ user.firstName.charAt(0) }}{{ user.lastName.charAt(0) }}
+        </div>
+        <div>
+          <h4 class="mb-1">{{ user.firstName }} {{ user.lastName }}</h4>
+          <p class="mb-1">{{ user.email }}</p>
+          <p class="mb-0">+{{ user.phonePrefix }} {{ user.phone }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="row">
+    <!-- Left Navigation -->
+    <div class="col-lg-3 mb-4">
+      <div class="profile-card card">
+        <div class="card-body">
+          <ul class="nav flex-column">
+            <li class="nav-item">
+              <a class="nav-link active" href="javascript:void(0)" (click)="enableEdit()">
+                <i class="fas fa-user me-2"></i> Edit Profile
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">
+                <i class="fas fa-question-circle me-2"></i> FAQs
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">
+                <i class="fas fa-envelope me-2"></i> Contact Us
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-danger" href="javascript:void(0)" (click)="deleteAccount()">
+                <i class="fas fa-trash-alt me-2"></i> Delete Account
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="javascript:void(0)" (click)="logout()">
+                <i class="fas fa-sign-out-alt me-2"></i> Logout
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Main Content -->
+    <div class="col-lg-9">
+      <!-- Personal Information -->
+      <div class="profile-card card mb-4">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="section-title mb-0">PERSONAL INFORMATION</h4>
+            <button *ngIf="!editMode" class="btn btn-outline-primary btn-sm" (click)="enableEdit()">
+              <i class="fas fa-edit me-1"></i> Edit
+            </button>
+          </div>
+          
+          <form [formGroup]="userForm">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">First Name</label>
+                <input type="text" class="form-control" formControlName="firstName">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Last Name</label>
+                <input type="text" class="form-control" formControlName="lastName">
+              </div>
+            </div>
+            
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" formControlName="email">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Phone Number</label>
+                <div class="input-group">
+                  <span class="input-group-text">+</span>
+                  <input type="text" class="form-control" style="max-width: 80px;" formControlName="phonePrefix">
+                  <input type="text" class="form-control" formControlName="phone">
+                </div>
+              </div>
+            </div>
+            
+            <div *ngIf="editMode" class="d-flex gap-2">
+              <button class="btn btn-primary" (click)="saveProfile()">Save Changes</button>
+              <button class="btn btn-outline-secondary" (click)="cancelEdit()">Cancel</button>
+            </div>
+          </form>
+          
+          <div *ngIf="message" class="alert alert-success mt-3">
+            {{ message }}
+          </div>
+        </div>
+      </div>
+      
+      <!-- Password Change -->
+      <div class="profile-card card mb-4">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="section-title mb-0">CHANGE PASSWORD</h4>
+            <button *ngIf="!passwordEditMode" class="btn btn-outline-primary btn-sm" (click)="enablePasswordEdit()">
+              <i class="fas fa-edit me-1"></i> Change Password
+            </button>
+          </div>
+          
+          <form [formGroup]="passwordForm">
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">Old Password</label>
+                <input type="password" class="form-control" formControlName="oldPassword" placeholder="Enter your current password">
+              </div>
+            </div>
+            
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label class="form-label">New Password</label>
+                <input type="password" class="form-control" formControlName="newPassword" placeholder="Enter your new password">
+                <div *ngIf="passwordForm.get('newPassword')?.invalid && passwordForm.get('newPassword')?.touched" 
+                     class="form-text text-danger">
+                  Password must be at least 6 characters long
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Confirm New Password</label>
+                <input type="password" class="form-control" formControlName="confirmPassword" placeholder="Confirm your new password">
+                <div *ngIf="passwordForm.hasError('mismatch')" class="form-text text-danger">
+                  Passwords do not match
+                </div>
+              </div>
+            </div>
+            
+            <div *ngIf="passwordEditMode" class="d-flex gap-2">
+              <button class="btn btn-primary" (click)="savePassword()" 
+                      [disabled]="passwordForm.invalid">Save Password</button>
+              <button class="btn btn-outline-secondary" (click)="cancelPasswordEdit()">Cancel</button>
+            </div>
+          </form>
+          
+          <div *ngIf="passwordMessage" class="alert" 
+               [class.alert-success]="passwordMessage.includes('successfully')" 
+               [class.alert-danger]="!passwordMessage.includes('successfully')">
+            {{ passwordMessage }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Quick Links -->
+  <div class="quick-links card mb-4">
+    <div class="card-body">
+      <h5 class="mb-3">Quick links</h5>
+      <div class="row">
+        <div class="col-md-3 col-6 mb-2">
+          <a href="#" class="text-decoration-none text-dark">Press FMDS</a>
+        </div>
+        <div class="col-md-3 col-6 mb-2">
+          <a href="#" class="text-decoration-none text-dark">Contact us</a>
+        </div>
+        <div class="col-md-3 col-6 mb-2">
+          <a href="#" class="text-decoration-none text-dark">About us</a>
+        </div>
+        <div class="col-md-3 col-6 mb-2">
+          <a href="#" class="text-decoration-none text-dark">Join the team</a>
+        </div>
+        <div class="col-md-3 col-6 mb-2">
+          <a href="#" class="text-decoration-none text-dark">Terms & conditions</a>
+        </div>
+        <div class="col-md-3 col-6 mb-2">
+          <a href="#" class="text-decoration-none text-dark">PRIVACY POLICY</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <div class="footer card text-white bg-dark">
+    <div class="card-body">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <p class="mb-0">Copyright © 2024 K. Land<br>All Rights Reserved.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <span class="me-3">FOLLOW US</span>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

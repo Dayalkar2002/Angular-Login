@@ -1,15 +1,45 @@
-<div class="login-container">
-  <div class="login-box">
-    <img src="assets/logo.png" class="logo" alt="logo" />
+<div class="login-wrapper d-flex justify-content-center align-items-center vh-100">
+  <div class="login-card p-4 shadow-lg">
 
-    <h2>ENTER YOUR EMAIL TO CONTINUE</h2>
+    <h6 class="text-center text-uppercase mb-4 fw-semibold">
+      Enter your email to continue
+    </h6>
 
-    <input type="email" [(ngModel)]="email" placeholder="Email" />
-    <input type="password" [(ngModel)]="password" placeholder="Password" />
+    <div class="mb-3">
+      <input
+        type="email"
+        class="form-control rounded-2"
+        [(ngModel)]="email"
+        placeholder="Email" />
+    </div>
 
-    <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+    <div class="mb-2 position-relative">
+        <input
+            [type]="showPassword ? 'text' : 'password'"
+            class="form-control rounded-2 pe-5"
+            [(ngModel)]="password"
+            placeholder="Password" />
+        <i
+            [ngClass]="showPassword ? 'fas fa-eye-slash' : 'fas fa-eye'"
+            (click)="togglePassword()"
+            class="toggle-password"></i>
+    </div>
 
-    <button (click)="onLogin()">Login</button>
-    <p>Don’t have an account? <a href="#">Create Account</a></p>
+    <div class="mb-3 text-end">
+      <a href="#" class="forgot-password">Forgot password?</a>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger text-center py-2">
+      {{ errorMessage }}
+    </div>
+
+    <div class="d-grid mb-3">
+      <button class="btn btn-primary custom-btn" (click)="onLogin()">Login</button>
+    </div>
+
+    <p class="text-center small mb-0">
+      Don’t have an account?
+      <a href="#" class="fw-semibold text-primary text-decoration-none">Create Account</a>
+    </p>
   </div>
 </div>

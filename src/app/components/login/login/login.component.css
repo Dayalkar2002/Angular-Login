@@ -1,45 +1,48 @@
-.login-container {
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: url('/assets/bg.jpg') no-repeat center center/cover;
-}
 
-.login-box {
+/* .login-wrapper {
+  background: url('assets/bg.jpg') no-repeat center center/cover;
+} */
+
+.login-card {
+  width: 380px;
+  border-radius: 15px;
   background: #fff;
-  padding: 2rem;
-  border-radius: 12px;
-  width: 350px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  text-align: center;
 }
 
 .logo {
-  width: 120px;
-  margin-bottom: 15px;
+  width: 100px;
 }
 
-input {
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-}
-
-button {
-  width: 100%;
-  padding: 12px;
-  background: #00897b;
-  border: none;
-  color: #fff;
-  font-size: 16px;
-  border-radius: 6px;
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
   cursor: pointer;
+  color: #888;
 }
 
-.error {
-  color: red;
-  font-size: 14px;
+.toggle-password:hover {
+  color: #333;
+}
+
+.forgot-password {
+  font-size: 0.85rem;
+  color: #333;
+  text-decoration: none;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+.custom-btn {
+  background-color: #009688;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.custom-btn:hover {
+  background-color: #00796b;
 }

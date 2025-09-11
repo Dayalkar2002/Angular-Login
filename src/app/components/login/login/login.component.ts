@@ -12,10 +12,10 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './login.component.css'
 })
 export class LoginComponent implements OnInit {
-email: string = '';
+  email: string = '';
   password: string = '';
   errorMessage: string = '';
-
+ showPassword: boolean = false;
   constructor(private authService: AuthService, private router: Router) {}
 
   ngOnInit(): void {
@@ -23,7 +23,9 @@ email: string = '';
       this.router.navigate(['/dashboard']);
     }
   }
-
+  togglePassword() {
+    this.showPassword = !this.showPassword;
+  }
   onLogin() {
     if (!this.email || !this.password) {
       this.errorMessage = 'Email and Password are required';
