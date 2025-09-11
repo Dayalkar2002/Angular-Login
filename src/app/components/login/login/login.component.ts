@@ -15,7 +15,10 @@ export class LoginComponent implements OnInit {
   email: string = '';
   password: string = '';
   errorMessage: string = '';
- showPassword: boolean = false;
+  showPassword: boolean = false;
+  loginSuccess: boolean=false;
+  isLoading = false;
+  showPopup = false;
   constructor(private authService: AuthService, private router: Router) {}
 
   ngOnInit(): void {
@@ -48,13 +51,18 @@ export class LoginComponent implements OnInit {
       appVersion: '',
       osVersion: ''
     };
-
+    this.isLoading = true; // show loader
     this.authService.login(payload).subscribe({
       next: (res) => {
         this.authService.saveUser(res.data); // save response in local storage
+         this.isLoading = false; 
+        this.loginSuccess = true;
+        setTimeout(() => {
         this.router.navigate(['/dashboard']);
-      },
+      }, 2000);
+      },  
       error: (err) => {
+         this.isLoading = false;    
         this.errorMessage = err.error?.message || 'Login failed. Try again.';
       }
     });
